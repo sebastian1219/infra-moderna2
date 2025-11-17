@@ -1,0 +1,5 @@
+{
+  "userId": { "S": "u001" },
+  "name": { "S": "Juan Pérez" },
+  "email": { "S": "juan@example.com" }
+}

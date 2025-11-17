@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplicación Web</title>
+  <script>
+    // URLs absolutas para acceder al BFF desde el navegador
+    cconst USERS_API = "http://bff-alb-773015761.us-east-1.elb.amazonaws.com/api/usuarios";
+    const PRODUCTS_API = "http://bff-alb-773015761.us-east-1.elb.amazonaws.com/bff/products";
+
+    async function loadUserData() {
+      try {
+        const response = await fetch(USERS_API);
+        if (!response.ok) throw new Error("Error al obtener datos del usuario");
+        const userData = await response.json();
+        document.getElementById("user-info").innerText = JSON.stringify(userData, null, 2);
+      } catch (error) {
+        document.getElementById("user-info").innerText = error.message;
+      }
+    }
+
+    async function loadProductData() {
+      try {
+        const response = await fetch(PRODUCTS_API);
+        if (!response.ok) throw new Error("Error al obtener lista de productos");
+        const productData = await response.json();
+        document.getElementById("product-list").innerText = JSON.stringify(productData, null, 2);
+      } catch (error) {
+        document.getElementById("product-list").innerText = error.message;
+      }
+    }
+  </script>
+</head>
+<body>
+  <h1>Bienvenido a la Aplicación Web</h1>
+
+  <button onclick="loadUserData()">Cargar Datos de Usuario</button>
+  <pre id="user-info"></pre>
+
+  <button onclick="loadProductData()">Cargar Lista de Productos</button>
+  <pre id="product-list"></pre>
+</body>
+</html>

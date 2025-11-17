@@ -1,0 +1,19 @@
+# Carpetas y archivos generados por Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Archivos de bloqueo
+.terraform.lock.hcl
+
+# Archivos de salida o temporales
+crash.log
+*.log
+*.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Archivos sensibles o personalizados
+terraform.tfvars
